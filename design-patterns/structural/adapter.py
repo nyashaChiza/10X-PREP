@@ -22,21 +22,21 @@ class MongoDriver:
 
 
 # --- 3. TODO: Write Your Two Adapters Here ---
-class PostgresAdapter:
+class PostgresAdapter(DatabaseClient):
     def __init__(self, driver: PostgresDriver):
         self.driver = driver
 
-    def query(self, sql:str):
-        results =  self.driver.execute_sql(sql)
+    def query(self, target:str):
+        results =  self.driver.execute_sql(target)
         return [row[0] for row in results]
 
 
-class MongoAdapter:
+class MongoAdapter(DatabaseClient):
     def __init__(self, driver: MongoDriver):
         self.driver = driver
 
-    def query(self, collection:str):
-        documents = self.driver.find_documents(collection)
+    def query(self, target:str):
+        documents = self.driver.find_documents(target)
         return [doc['name'] for doc in documents]
 
 
