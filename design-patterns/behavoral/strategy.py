@@ -4,7 +4,7 @@ import json
 # 1. Define the Strategy Protocol:
 #    Must have a method `export(self, data: list[dict]) -> str`
 class ExportStrategy(Protocol):
-    def export(self, data:list[dict]) -> str: pass
+    def export(self, data:list[dict]): pass
         
 
 
